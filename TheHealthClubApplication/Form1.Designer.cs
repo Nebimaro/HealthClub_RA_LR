@@ -31,7 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(mainForm));
             this.feeCalculatorButton = new System.Windows.Forms.Button();
             this.staffButton = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
             this.exitButton = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -62,15 +61,6 @@
             this.staffButton.UseVisualStyleBackColor = true;
             this.staffButton.Click += new System.EventHandler(this.button2_Click);
             // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(324, 119);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(8, 8);
-            this.button1.TabIndex = 3;
-            this.button1.Text = "Close";
-            this.button1.UseVisualStyleBackColor = true;
-            // 
             // exitButton
             // 
             this.exitButton.Font = new System.Drawing.Font("FOT-NewRodin Pro B", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -98,7 +88,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1878, 957);
             this.Controls.Add(this.exitButton);
-            this.Controls.Add(this.button1);
             this.Controls.Add(this.staffButton);
             this.Controls.Add(this.feeCalculatorButton);
             this.Controls.Add(this.pictureBox1);
@@ -117,7 +106,6 @@
 
         private System.Windows.Forms.Button feeCalculatorButton;
         private System.Windows.Forms.Button staffButton;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button exitButton;
         private System.Windows.Forms.PictureBox pictureBox1;
     }
