@@ -36,9 +36,10 @@
             // 
             // chooseMembershipLable
             // 
-            this.chooseMembershipLable.Location = new System.Drawing.Point(95, 122);
+            this.chooseMembershipLable.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chooseMembershipLable.Location = new System.Drawing.Point(226, 302);
             this.chooseMembershipLable.Name = "chooseMembershipLable";
-            this.chooseMembershipLable.Size = new System.Drawing.Size(323, 57);
+            this.chooseMembershipLable.Size = new System.Drawing.Size(479, 57);
             this.chooseMembershipLable.TabIndex = 0;
             this.chooseMembershipLable.Text = "Choose membership type";
             // 
@@ -51,26 +52,26 @@
             "Child",
             "Student",
             "Senior"});
-            this.membershipTypeComboBox.Location = new System.Drawing.Point(392, 375);
+            this.membershipTypeComboBox.Location = new System.Drawing.Point(317, 422);
             this.membershipTypeComboBox.Name = "membershipTypeComboBox";
-            this.membershipTypeComboBox.Size = new System.Drawing.Size(121, 33);
+            this.membershipTypeComboBox.Size = new System.Drawing.Size(300, 33);
             this.membershipTypeComboBox.TabIndex = 1;
             this.membershipTypeComboBox.SelectedIndexChanged += new System.EventHandler(this.membershipTypeComboBox_SelectedIndexChanged);
             // 
             // resultsLable
             // 
             this.resultsLable.BackColor = System.Drawing.SystemColors.ButtonShadow;
-            this.resultsLable.Location = new System.Drawing.Point(284, 558);
+            this.resultsLable.Location = new System.Drawing.Point(312, 502);
             this.resultsLable.Name = "resultsLable";
-            this.resultsLable.Size = new System.Drawing.Size(323, 57);
+            this.resultsLable.Size = new System.Drawing.Size(305, 57);
             this.resultsLable.TabIndex = 0;
             this.resultsLable.Click += new System.EventHandler(this.resultsLable_Click);
             // 
             // returnButton
             // 
-            this.returnButton.Location = new System.Drawing.Point(415, 209);
+            this.returnButton.Location = new System.Drawing.Point(349, 668);
             this.returnButton.Name = "returnButton";
-            this.returnButton.Size = new System.Drawing.Size(98, 76);
+            this.returnButton.Size = new System.Drawing.Size(247, 66);
             this.returnButton.TabIndex = 2;
             this.returnButton.Text = "Return";
             this.returnButton.UseVisualStyleBackColor = true;
