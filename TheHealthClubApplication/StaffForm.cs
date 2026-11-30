@@ -9,6 +9,12 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace TheHealthClubApplication
+/* 
+* Curso: SICI 3029 - 050
+* Miembros del grupo: Roger Aponte y Luis Rivera
+* Proyecto: The Health Club Application
+* URL de GitHub: https://github.com/Nebimaro/HealthClub_RA_LR
+*/
 {
     public partial class StaffForm : Form
     {

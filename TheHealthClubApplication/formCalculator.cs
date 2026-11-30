@@ -7,8 +7,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
+using System.Diagnostics;
 
 namespace TheHealthClubApplication
+/* 
+* Curso: SICI 3029 - 050
+* Miembros del grupo: Roger Aponte y Luis Rivera
+* Proyecto: The Health Club Application
+* URL de GitHub: https://github.com/Nebimaro/HealthClub_RA_LR
+*/
 {
     public partial class formCalculator : Form
     {
@@ -43,24 +51,24 @@ namespace TheHealthClubApplication
             statusLabel.ForeColor = Color.Black;
             statusLabel.Text = "Calculating...";
 
-            // 1. VALIDATE FIRST NAME
+            // VALIDATE FIRST NAME
             if (string.IsNullOrWhiteSpace(firstNameTextBox.Text))
             {
                 statusLabel.ForeColor = Color.Red;
                 statusLabel.Text = "Error: Please enter the client's First Name.";
                 firstNameTextBox.Focus();
                 return;
-            } 
+            }
             // Prevent numbers in the First Name
-     else if (int.TryParse(firstNameTextBox.Text, out _))
-                {
-                    statusLabel.ForeColor = Color.Red;
-                    statusLabel.Text = "Error: First Name cannot be a number.";
-                    firstNameTextBox.Focus();
-                    return;
-                }
-                // 2. VALIDATE LAST NAME
-                if (string.IsNullOrWhiteSpace(lastNameTextBox.Text))
+            else if (int.TryParse(firstNameTextBox.Text, out _))
+            {
+                statusLabel.ForeColor = Color.Red;
+                statusLabel.Text = "Error: First Name cannot be a number.";
+                firstNameTextBox.Focus();
+                return;
+            }
+            //  VALIDATE LAST NAME
+            if (string.IsNullOrWhiteSpace(lastNameTextBox.Text))
             {
                 statusLabel.ForeColor = Color.Red;
                 statusLabel.Text = "Error: Please enter the client's Last Name.";
@@ -68,7 +76,7 @@ namespace TheHealthClubApplication
                 return;
             }
             // Prevent numbers in the Last Name
-     else if (int.TryParse(lastNameTextBox.Text, out _))
+            else if (int.TryParse(lastNameTextBox.Text, out _))
             {
                 statusLabel.ForeColor = Color.Red;
                 statusLabel.Text = "Error: Last Name cannot be a number.";
@@ -76,7 +84,7 @@ namespace TheHealthClubApplication
                 return;
             }
 
-            // 3. VALIDATE MEMBERSHIP TYPE
+            //  VALIDATE MEMBERSHIP TYPE
             if (!standardRadioButton.Checked && !childRadioButton.Checked && !studentRadioButton.Checked && !seniorRadioButton.Checked)
             {
                 statusLabel.ForeColor = Color.Red;
@@ -84,7 +92,7 @@ namespace TheHealthClubApplication
                 return;
             }
 
-            // 4. VALIDATE MONTHS (Using TryParse from Chapter 4)
+            //  VALIDATE MONTHS
             int months;
             if (!int.TryParse(monthsTextBox.Text, out months))
             {
@@ -103,8 +111,7 @@ namespace TheHealthClubApplication
                 return;
             }
 
-            // 5. CALCULATIONS
-            // Using decimal for financial accuracy (Chapter 3)
+            //  CALCULATIONS 
             decimal monthlyFee = 0;
 
             if (standardRadioButton.Checked) monthlyFee += 40;
@@ -118,39 +125,17 @@ namespace TheHealthClubApplication
 
             decimal totalFee = monthlyFee * months;
 
-            // 6. DISPLAY RESULTS (Formatting as Currency)
-            monthlyFeeLabel.Text = monthlyFee.ToString("C");
-            totalFeeLabel.Text = totalFee.ToString("C");
+            //  DISPLAY RESULTS 
+            Output(monthlyFee, totalFee);
 
-            // 7. SUCCESS MESSAGE
+            //  SUCCESS MESSAGE
             statusLabel.ForeColor = Color.Green;
             statusLabel.Text = "Calculation successful.";
         }
 
         private void clearButton_Click(object sender, EventArgs e)
         {
-            // Clear textboxes
-            firstNameTextBox.Clear();
-            lastNameTextBox.Clear();
-            monthsTextBox.Clear();
-
-            // Clear labels
-            monthlyFeeLabel.Text = "";
-            totalFeeLabel.Text = "";
-
-            // Uncheck RadioButtons
-            standardRadioButton.Checked = false;
-            childRadioButton.Checked = false;
-            studentRadioButton.Checked = false;
-            seniorRadioButton.Checked = false;
-
-            // Uncheck CheckBoxes
-            yogaCheckBox.Checked = false;
-            karateCheckBox.Checked = false;
-            personalTrainerCheckBox.Checked = false;
-
-            // Move cursor to first textbox
-            firstNameTextBox.Focus();
+            Clear();
         }
 
         private void exitButton_Click(object sender, EventArgs e)
@@ -167,6 +152,128 @@ namespace TheHealthClubApplication
         {
 
         }
+
+        private void saveToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveTransaction();
+        }
+
+        private void openToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.InitialDirectory = @"C:\HealthClub\";
+            openFileDialog.Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
+            openFileDialog.FileName = "MembershipFeeFile.txt";
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    Process.Start("excel.exe", "\"" + openFileDialog.FileName + "\"");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Make sure excel is installed.\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void fileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+        //Metodos Tarea Parte 2
+        private void Clear()
+        {
+            // Clear all text boxes
+            firstNameTextBox.Clear();
+            lastNameTextBox.Clear();
+            monthsTextBox.Clear();
+            // Uncheck all radio buttons
+            standardRadioButton.Checked = false;
+            childRadioButton.Checked = false;
+            studentRadioButton.Checked = false;
+            seniorRadioButton.Checked = false;
+            // Uncheck all checkboxes
+            karateCheckBox.Checked = false;
+            yogaCheckBox.Checked = false;
+            personalTrainerCheckBox.Checked = false;
+            // Clear the result labels
+            monthlyFeeLabel.Text = string.Empty;
+            totalFeeLabel.Text = string.Empty;
+            // Reset the status label
+            statusLabel.ForeColor = Color.Black;
+            statusLabel.Text = "Ready";
+        }
+        private void Output(decimal monthly, decimal total)
+        {
+            monthlyFeeLabel.Text = monthly.ToString("C");
+            totalFeeLabel.Text = total.ToString("C");
+        }
+
+        private string ObtenerTipoMembresia()
+        {
+            if (standardRadioButton.Checked) return "Adult";
+            if (childRadioButton.Checked) return "Child";
+            if (studentRadioButton.Checked) return "Student";
+            if (seniorRadioButton.Checked) return "Senior";
+            return "";
+        }
+
+        private void SaveTransaction()
+        {
+            string folderPath = @"C:\HealthClub\";
+            string filePath = folderPath + "MembershipFeeFile.txt";
+
+            if (!Directory.Exists(folderPath))
+            {
+                Directory.CreateDirectory(folderPath);
+            }
+
+            if (string.IsNullOrWhiteSpace(firstNameTextBox.Text) ||
+                string.IsNullOrWhiteSpace(lastNameTextBox.Text) ||
+                string.IsNullOrWhiteSpace(totalFeeLabel.Text))
+            {
+                MessageBox.Show("No se puede guardar. Asegúrese de que el Nombre, Apellido y el Total estén calculados.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                bool fileExists = File.Exists(filePath);
+
+                using (StreamWriter sw = new StreamWriter(filePath, true))
+                {
+                    if (!fileExists)
+                    {
+                        sw.WriteLine("DATE,FIRSTNAME,LASTNAME,TYPE,PILATES,KARATE,TRAINER,MONTHS,MFEE,TOTAL");
+                    }
+
+                    string fecha = DateTime.Now.ToString("dd/MM/yyyy");
+                    string tipo = ObtenerTipoMembresia();
+                    bool yoga = yogaCheckBox.Checked;
+                    bool karate = karateCheckBox.Checked;
+                    bool trainer = personalTrainerCheckBox.Checked;
+                    string meses = monthsTextBox.Text;
+
+                    decimal mfee = decimal.Parse(monthlyFeeLabel.Text.Replace("$", ""));
+                    decimal total = decimal.Parse(totalFeeLabel.Text.Replace("$", ""));
+
+                    sw.WriteLine($"{fecha},{firstNameTextBox.Text},{lastNameTextBox.Text},{tipo},{yoga},{karate},{trainer},{meses},{mfee},{total}");
+                }
+
+                MessageBox.Show("Transacción guardada exitosamente en:\n" + filePath, "Guardado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al guardar el archivo: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void formCalculator_Load(object sender, EventArgs e)
+        {
+
+        }
     }
-    }
+}
 

@@ -56,12 +56,17 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.menuStrip = new System.Windows.Forms.MenuStrip();
+            this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.saveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.openToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.MembershipTypeGoupBox.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.menuStrip.SuspendLayout();
             this.SuspendLayout();
             // 
             // monthsTextBox
@@ -102,7 +107,7 @@
             this.MembershipTypeGoupBox.Controls.Add(this.childRadioButton);
             this.MembershipTypeGoupBox.Controls.Add(this.standardRadioButton);
             this.MembershipTypeGoupBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.MembershipTypeGoupBox.Location = new System.Drawing.Point(65, 164);
+            this.MembershipTypeGoupBox.Location = new System.Drawing.Point(55, 242);
             this.MembershipTypeGoupBox.Name = "MembershipTypeGoupBox";
             this.MembershipTypeGoupBox.Size = new System.Drawing.Size(343, 260);
             this.MembershipTypeGoupBox.TabIndex = 2;
@@ -159,7 +164,7 @@
             // 
             // calculateButton
             // 
-            this.calculateButton.Location = new System.Drawing.Point(63, 719);
+            this.calculateButton.Location = new System.Drawing.Point(53, 797);
             this.calculateButton.Name = "calculateButton";
             this.calculateButton.Size = new System.Drawing.Size(220, 80);
             this.calculateButton.TabIndex = 6;
@@ -173,7 +178,7 @@
             this.groupBox1.Controls.Add(this.karateCheckBox);
             this.groupBox1.Controls.Add(this.yogaCheckBox);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(476, 204);
+            this.groupBox1.Location = new System.Drawing.Point(466, 282);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(347, 207);
             this.groupBox1.TabIndex = 3;
@@ -205,7 +210,7 @@
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Controls.Add(this.monthsTextBox);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(65, 456);
+            this.groupBox2.Location = new System.Drawing.Point(55, 534);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(374, 213);
             this.groupBox2.TabIndex = 4;
@@ -219,7 +224,7 @@
             this.groupBox3.Controls.Add(this.monthlyFeeLabel);
             this.groupBox3.Controls.Add(this.label2);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox3.Location = new System.Drawing.Point(476, 456);
+            this.groupBox3.Location = new System.Drawing.Point(466, 534);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(353, 228);
             this.groupBox3.TabIndex = 5;
@@ -229,7 +234,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(37, 113);
+            this.label3.Location = new System.Drawing.Point(35, 125);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(74, 29);
             this.label3.TabIndex = 0;
@@ -240,9 +245,9 @@
             // 
             this.totalFeeLabel.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.totalFeeLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.totalFeeLabel.Location = new System.Drawing.Point(169, 113);
+            this.totalFeeLabel.Location = new System.Drawing.Point(169, 124);
             this.totalFeeLabel.Name = "totalFeeLabel";
-            this.totalFeeLabel.Size = new System.Drawing.Size(137, 25);
+            this.totalFeeLabel.Size = new System.Drawing.Size(137, 41);
             this.totalFeeLabel.TabIndex = 1;
             // 
             // monthlyFeeLabel
@@ -251,13 +256,13 @@
             this.monthlyFeeLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.monthlyFeeLabel.Location = new System.Drawing.Point(169, 64);
             this.monthlyFeeLabel.Name = "monthlyFeeLabel";
-            this.monthlyFeeLabel.Size = new System.Drawing.Size(137, 25);
+            this.monthlyFeeLabel.Size = new System.Drawing.Size(137, 42);
             this.monthlyFeeLabel.TabIndex = 0;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(10, 64);
+            this.label2.Location = new System.Drawing.Point(6, 65);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(151, 29);
             this.label2.TabIndex = 0;
@@ -265,7 +270,7 @@
             // 
             // clearButton
             // 
-            this.clearButton.Location = new System.Drawing.Point(336, 719);
+            this.clearButton.Location = new System.Drawing.Point(326, 797);
             this.clearButton.Name = "clearButton";
             this.clearButton.Size = new System.Drawing.Size(220, 80);
             this.clearButton.TabIndex = 7;
@@ -275,7 +280,7 @@
             // 
             // exitButton
             // 
-            this.exitButton.Location = new System.Drawing.Point(603, 719);
+            this.exitButton.Location = new System.Drawing.Point(593, 797);
             this.exitButton.Name = "exitButton";
             this.exitButton.Size = new System.Drawing.Size(220, 80);
             this.exitButton.TabIndex = 8;
@@ -288,7 +293,7 @@
             this.statusStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.statusLabel});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 798);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 1073);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Size = new System.Drawing.Size(854, 22);
             this.statusStrip1.TabIndex = 8;
@@ -302,7 +307,7 @@
             // 
             // firstNameTextBox
             // 
-            this.firstNameTextBox.Location = new System.Drawing.Point(222, 29);
+            this.firstNameTextBox.Location = new System.Drawing.Point(212, 107);
             this.firstNameTextBox.Name = "firstNameTextBox";
             this.firstNameTextBox.Size = new System.Drawing.Size(217, 31);
             this.firstNameTextBox.TabIndex = 0;
@@ -310,7 +315,7 @@
             // 
             // lastNameTextBox
             // 
-            this.lastNameTextBox.Location = new System.Drawing.Point(222, 79);
+            this.lastNameTextBox.Location = new System.Drawing.Point(212, 157);
             this.lastNameTextBox.Name = "lastNameTextBox";
             this.lastNameTextBox.Size = new System.Drawing.Size(217, 31);
             this.lastNameTextBox.TabIndex = 1;
@@ -318,7 +323,7 @@
             // label4
             // 
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(46, 29);
+            this.label4.Location = new System.Drawing.Point(36, 107);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(142, 31);
             this.label4.TabIndex = 0;
@@ -327,7 +332,7 @@
             // label5
             // 
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(46, 79);
+            this.label5.Location = new System.Drawing.Point(36, 157);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(148, 35);
             this.label5.TabIndex = 0;
@@ -336,7 +341,7 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(551, 15);
+            this.pictureBox1.Location = new System.Drawing.Point(541, 93);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(6);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(231, 180);
@@ -344,13 +349,51 @@
             this.pictureBox1.TabIndex = 10;
             this.pictureBox1.TabStop = false;
             // 
+            // menuStrip
+            // 
+            this.menuStrip.GripMargin = new System.Windows.Forms.Padding(2, 2, 0, 2);
+            this.menuStrip.ImageScalingSize = new System.Drawing.Size(32, 32);
+            this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.fileToolStripMenuItem});
+            this.menuStrip.Location = new System.Drawing.Point(0, 0);
+            this.menuStrip.Name = "menuStrip";
+            this.menuStrip.Size = new System.Drawing.Size(854, 40);
+            this.menuStrip.TabIndex = 11;
+            this.menuStrip.Text = "menuStrip1";
+            // 
+            // fileToolStripMenuItem
+            // 
+            this.fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.saveToolStripMenuItem,
+            this.openToolStripMenuItem});
+            this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
+            this.fileToolStripMenuItem.Size = new System.Drawing.Size(71, 36);
+            this.fileToolStripMenuItem.Text = "File";
+            this.fileToolStripMenuItem.Click += new System.EventHandler(this.fileToolStripMenuItem_Click);
+            // 
+            // saveToolStripMenuItem
+            // 
+            this.saveToolStripMenuItem.Name = "saveToolStripMenuItem";
+            this.saveToolStripMenuItem.Size = new System.Drawing.Size(206, 44);
+            this.saveToolStripMenuItem.Text = "Save";
+            this.saveToolStripMenuItem.Click += new System.EventHandler(this.saveToolStripMenuItem_Click);
+            // 
+            // openToolStripMenuItem
+            // 
+            this.openToolStripMenuItem.Name = "openToolStripMenuItem";
+            this.openToolStripMenuItem.Size = new System.Drawing.Size(206, 44);
+            this.openToolStripMenuItem.Text = "Open";
+            this.openToolStripMenuItem.Click += new System.EventHandler(this.openToolStripMenuItem_Click);
+            // 
             // formCalculator
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(854, 820);
+            this.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.ClientSize = new System.Drawing.Size(854, 1095);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.statusStrip1);
+            this.Controls.Add(this.menuStrip);
             this.Controls.Add(this.lastNameTextBox);
             this.Controls.Add(this.firstNameTextBox);
             this.Controls.Add(this.label5);
@@ -362,8 +405,10 @@
             this.Controls.Add(this.clearButton);
             this.Controls.Add(this.calculateButton);
             this.Controls.Add(this.MembershipTypeGoupBox);
+            this.MainMenuStrip = this.menuStrip;
             this.Name = "formCalculator";
             this.Text = "formCalculator";
+            this.Load += new System.EventHandler(this.formCalculator_Load);
             this.MembershipTypeGoupBox.ResumeLayout(false);
             this.MembershipTypeGoupBox.PerformLayout();
             this.groupBox1.ResumeLayout(false);
@@ -375,6 +420,8 @@
             this.statusStrip1.ResumeLayout(false);
             this.statusStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.menuStrip.ResumeLayout(false);
+            this.menuStrip.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -409,5 +456,9 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.ToolStripStatusLabel statusLabel;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.MenuStrip menuStrip;
+        private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem saveToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem openToolStripMenuItem;
     }
 }
