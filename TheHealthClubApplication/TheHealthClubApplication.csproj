@@ -61,6 +61,12 @@
     <Compile Include="formRevenue.Designer.cs">
       <DependentUpon>formRevenue.cs</DependentUpon>
     </Compile>
+    <Compile Include="receiptForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="receiptForm.Designer.cs">
+      <DependentUpon>receiptForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="StaffForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -80,6 +86,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="formRevenue.resx">
       <DependentUpon>formRevenue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="receiptForm.resx">
+      <DependentUpon>receiptForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="StaffForm.resx">
       <DependentUpon>StaffForm.cs</DependentUpon>

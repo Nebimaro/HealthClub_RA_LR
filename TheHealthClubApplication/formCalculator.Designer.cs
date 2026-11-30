@@ -60,6 +60,7 @@
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.saveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.openToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.receiptButton = new System.Windows.Forms.Button();
             this.MembershipTypeGoupBox.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -156,9 +157,9 @@
             // 
             // label1
             // 
-            this.label1.Location = new System.Drawing.Point(20, 64);
+            this.label1.Location = new System.Drawing.Point(6, 64);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(323, 52);
+            this.label1.Size = new System.Drawing.Size(352, 52);
             this.label1.TabIndex = 0;
             this.label1.Text = "Enter the Number of Months:";
             // 
@@ -280,7 +281,7 @@
             // 
             // exitButton
             // 
-            this.exitButton.Location = new System.Drawing.Point(593, 797);
+            this.exitButton.Location = new System.Drawing.Point(326, 909);
             this.exitButton.Name = "exitButton";
             this.exitButton.Size = new System.Drawing.Size(220, 80);
             this.exitButton.TabIndex = 8;
@@ -385,6 +386,16 @@
             this.openToolStripMenuItem.Text = "Open";
             this.openToolStripMenuItem.Click += new System.EventHandler(this.openToolStripMenuItem_Click);
             // 
+            // receiptButton
+            // 
+            this.receiptButton.Location = new System.Drawing.Point(579, 797);
+            this.receiptButton.Name = "receiptButton";
+            this.receiptButton.Size = new System.Drawing.Size(220, 80);
+            this.receiptButton.TabIndex = 7;
+            this.receiptButton.Text = "Rece&ipt";
+            this.receiptButton.UseVisualStyleBackColor = true;
+            this.receiptButton.Click += new System.EventHandler(this.receiptButton_Click);
+            // 
             // formCalculator
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -402,6 +413,7 @@
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.exitButton);
+            this.Controls.Add(this.receiptButton);
             this.Controls.Add(this.clearButton);
             this.Controls.Add(this.calculateButton);
             this.Controls.Add(this.MembershipTypeGoupBox);
@@ -460,5 +472,6 @@
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem saveToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem openToolStripMenuItem;
+        private System.Windows.Forms.Button receiptButton;
     }
 }

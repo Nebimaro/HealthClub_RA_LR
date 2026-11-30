@@ -133,6 +133,34 @@ namespace TheHealthClubApplication
             statusLabel.Text = "Calculation successful.";
         }
 
+        private void receiptButton_Click(object sender, EventArgs e)
+        {
+            // Validar que se haya calculado primero
+            if (string.IsNullOrWhiteSpace(totalFeeLabel.Text))
+            {
+                MessageBox.Show("Please calculate the transaction first.");
+                return;
+            }
+
+            receiptForm frmReceipt = new receiptForm();
+
+            frmReceipt.miRichTextBox.Font = new Font("Lucida Console", 12, FontStyle.Bold);
+            frmReceipt.miRichTextBox.SelectionIndent = 10;
+            frmReceipt.miRichTextBox.AppendText("\r\n");
+            frmReceipt.miRichTextBox.AppendText("TRANSACTION RECEIPT - THE HEALTH CLUB" + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("--------------------------------------" + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("DATE: " + DateTime.Now.ToString("dd/MM/yyyy") + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("CLIENT: " + firstNameTextBox.Text + " " + lastNameTextBox.Text + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("TYPE: " + ObtenerTipoMembresia() + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("MONTHS: " + monthsTextBox.Text + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("MONTHLY FEE: " + monthlyFeeLabel.Text + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("TOTAL FEE: " + totalFeeLabel.Text + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("--------------------------------------" + "\r\n");
+            frmReceipt.miRichTextBox.AppendText("THANK YOU FOR JOINING US!" + "\r\n");
+            frmReceipt.miRichTextBox.ReadOnly = true;
+
+            frmReceipt.ShowDialog();
+        }
         private void clearButton_Click(object sender, EventArgs e)
         {
             Clear();
