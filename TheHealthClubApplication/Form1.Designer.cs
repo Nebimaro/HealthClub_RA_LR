@@ -40,10 +40,10 @@
             // feeCalculatorButton
             // 
             this.feeCalculatorButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.feeCalculatorButton.Location = new System.Drawing.Point(2596, 1496);
+            this.feeCalculatorButton.Location = new System.Drawing.Point(1118, 779);
             this.feeCalculatorButton.Margin = new System.Windows.Forms.Padding(4);
             this.feeCalculatorButton.Name = "feeCalculatorButton";
-            this.feeCalculatorButton.Size = new System.Drawing.Size(1048, 94);
+            this.feeCalculatorButton.Size = new System.Drawing.Size(524, 49);
             this.feeCalculatorButton.TabIndex = 0;
             this.feeCalculatorButton.Text = "Fee Calculator";
             this.feeCalculatorButton.UseVisualStyleBackColor = true;
@@ -53,7 +53,7 @@
             // 
             this.staffButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.staffButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.staffButton.Location = new System.Drawing.Point(1415, 1496);
+            this.staffButton.Location = new System.Drawing.Point(200, 779);
             this.staffButton.Margin = new System.Windows.Forms.Padding(4);
             this.staffButton.Name = "staffButton";
             this.staffButton.Size = new System.Drawing.Size(524, 49);
@@ -65,7 +65,7 @@
             // exitButton
             // 
             this.exitButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.exitButton.Location = new System.Drawing.Point(1415, 1655);
+            this.exitButton.Location = new System.Drawing.Point(1118, 874);
             this.exitButton.Margin = new System.Windows.Forms.Padding(6);
             this.exitButton.Name = "exitButton";
             this.exitButton.Size = new System.Drawing.Size(524, 49);
@@ -88,9 +88,9 @@
             // viewRevenueButton
             // 
             this.viewRevenueButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.viewRevenueButton.Location = new System.Drawing.Point(133, 1497);
+            this.viewRevenueButton.Location = new System.Drawing.Point(200, 874);
             this.viewRevenueButton.Name = "viewRevenueButton";
-            this.viewRevenueButton.Size = new System.Drawing.Size(1047, 93);
+            this.viewRevenueButton.Size = new System.Drawing.Size(524, 49);
             this.viewRevenueButton.TabIndex = 7;
             this.viewRevenueButton.Text = "View Revenue";
             this.viewRevenueButton.UseVisualStyleBackColor = true;
@@ -107,7 +107,7 @@
             this.Controls.Add(this.feeCalculatorButton);
             this.Controls.Add(this.pictureBox1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "mainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Health Club - Main Menu";
